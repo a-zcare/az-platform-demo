@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+  --background: #f5f8fa;
+  --surface: #fff;
+  --text: #122832;
+  --muted: #425e6a;
+  --accent: #0a615b;
+  --border: #ccdce2;
+  --wash: #e1f2ef;
+  font-family: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101a22;
+    --surface: #172730;
+    --text: #f1f7f8;
+    --muted: #bed0d8;
+    --accent: #94ddd2;
+    --border: #3e5863;
+    --wash: #193c3b;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); }
+a, summary { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.shell { max-width: 71rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3.5rem); }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.5rem; }
+.header-inner { justify-content: space-between; padding-block: 1rem; }
+.brand { color: var(--text); font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.brand span, .eyebrow { color: var(--accent); }
+.intro { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+.eyebrow { margin: 0; font-size: 0.83rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { margin: 0.4rem 0 1rem; max-width: 18ch; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.08; }
+p { line-height: 1.55; }
+.notice { margin-top: 1.6rem; padding: 0.85rem 1rem; border-inline-start: 4px solid var(--accent); background: var(--wash); }
+.metrics, .workflows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.85rem; }
+.metrics { margin-bottom: 2.5rem; }
+.metrics div, .workflows section { border: 1px solid var(--border); border-radius: 0.85rem; background: var(--surface); padding: 1rem; }
+.metrics dt, .workflows h3 + p, footer { color: var(--muted); }
+.metrics dd { margin: 0.25rem 0 0; font-size: 2rem; font-weight: 750; }
+.workflows h3 { margin: 0.6rem 0 0; }
+.workflows h3 + p { margin-top: 0.4rem; }
+details { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+summary { cursor: pointer; font-weight: 650; }
+details p { margin-bottom: 0; }
+footer { padding-block: 2rem; }
